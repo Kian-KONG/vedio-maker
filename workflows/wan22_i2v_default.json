@@ -1,0 +1,47 @@
+{
+  "name": "wan22_i2v_default",
+  "task": "i2v",
+  "description": "Default Wan2.2 I2V workflow with GGUF dual experts",
+  "nodes": [
+    {
+      "id": "load_models",
+      "type": "LoadGGUFExpert",
+      "params": { "task": "i2v" }
+    },
+    {
+      "id": "load_image",
+      "type": "LoadImage",
+      "params": { "path": "examples/input.jpg" }
+    },
+    {
+      "id": "prompt",
+      "type": "Prompt",
+      "params": {
+        "text": "A cinematic slow push-in, natural motion, high detail"
+      }
+    },
+    {
+      "id": "neg",
+      "type": "NegativePrompt",
+      "params": {}
+    },
+    {
+      "id": "sampler",
+      "type": "WanI2VSampler",
+      "params": { "preset": "draft", "seed": 42 }
+    },
+    {
+      "id": "save",
+      "type": "SaveVideo",
+      "params": { "filename": "wan22_i2v_default.mp4" }
+    }
+  ],
+  "links": [
+    { "from_node": "load_models", "from_output": "models", "to_node": "sampler", "to_input": "models" },
+    { "from_node": "load_image", "from_output": "image", "to_node": "sampler", "to_input": "image" },
+    { "from_node": "prompt", "from_output": "prompt", "to_node": "sampler", "to_input": "prompt" },
+    { "from_node": "neg", "from_output": "negative_prompt", "to_node": "sampler", "to_input": "negative_prompt" },
+    { "from_node": "sampler", "from_output": "frames", "to_node": "save", "to_input": "frames" },
+    { "from_node": "sampler", "from_output": "meta", "to_node": "save", "to_input": "meta" }
+  ]
+}

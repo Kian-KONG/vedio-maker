@@ -1,0 +1,41 @@
+{
+  "name": "wan22_t2v_default",
+  "task": "t2v",
+  "description": "Default Wan2.2 T2V workflow with GGUF dual experts",
+  "nodes": [
+    {
+      "id": "load_models",
+      "type": "LoadGGUFExpert",
+      "params": { "task": "t2v" }
+    },
+    {
+      "id": "prompt",
+      "type": "Prompt",
+      "params": {
+        "text": "A white cat wearing sunglasses sits on a surfboard, cinematic slow push-in, ocean breeze, high detail"
+      }
+    },
+    {
+      "id": "neg",
+      "type": "NegativePrompt",
+      "params": {}
+    },
+    {
+      "id": "sampler",
+      "type": "WanT2VSampler",
+      "params": { "preset": "draft", "seed": 42 }
+    },
+    {
+      "id": "save",
+      "type": "SaveVideo",
+      "params": { "filename": "wan22_t2v_default.mp4" }
+    }
+  ],
+  "links": [
+    { "from_node": "load_models", "from_output": "models", "to_node": "sampler", "to_input": "models" },
+    { "from_node": "prompt", "from_output": "prompt", "to_node": "sampler", "to_input": "prompt" },
+    { "from_node": "neg", "from_output": "negative_prompt", "to_node": "sampler", "to_input": "negative_prompt" },
+    { "from_node": "sampler", "from_output": "frames", "to_node": "save", "to_input": "frames" },
+    { "from_node": "sampler", "from_output": "meta", "to_node": "save", "to_input": "meta" }
+  ]
+}

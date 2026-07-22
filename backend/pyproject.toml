@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-maker"
+version = "0.1.0"
+description = "Wan2.2 I2V with PyTorch + GGUF loading and node workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.3.0",
+  "PyYAML>=6.0",
+  "Pillow>=10.0.0",
+  "numpy>=1.26.0",
+  "modelscope>=1.18.0",
+  "huggingface_hub>=0.24.0",
+  "safetensors>=0.4.0",
+  "accelerate>=0.33.0",
+  "transformers>=4.44.0",
+  "diffusers>=0.35.0",
+  "imageio>=2.34.0",
+  "imageio-ffmpeg>=0.5.1",
+  "einops>=0.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.0",
+  "ruff>=0.6.0",
+]
+# Torch is installed separately / by user CUDA wheel when needed.
+torch = [
+  "torch>=2.2.0",
+]
+
+[project.scripts]
+video-maker = "video_maker.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
